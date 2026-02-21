@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bidding_rounds",
+  "info": {
+    "singularName": "bidding-round",
+    "pluralName": "bidding-rounds",
+    "displayName": "Bidding Round"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Round_Number": {
+      "type": "string"
+    },
+    "playAmount": {
+      "type": "biginteger"
+    },
+    "roundStatus": {
+      "type": "enumeration",
+      "default": "Started",
+      "enum": [
+        "Started",
+        "Ended"
+      ]
+    },
+    "Final_Ratio": {
+      "type": "integer"
+    },
+    "startTime": {
+      "type": "datetime"
+    },
+    "endTime": {
+      "type": "datetime"
+    },
+    "Bidding_History": {
+      "type": "json"
+    },
+    "bidding": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::bidding.bidding",
+      "inversedBy": "bidding_rounds"
+    },
+    "biddingparticipantform": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::biddingparticipantform.biddingparticipantform",
+      "inversedBy": "bidding_rounds"
+    }
+  }
+}

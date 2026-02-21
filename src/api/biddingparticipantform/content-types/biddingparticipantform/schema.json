@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "biddingparticipantforms",
+  "info": {
+    "singularName": "biddingparticipantform",
+    "pluralName": "biddingparticipantforms",
+    "displayName": "biddingparticipantform"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "candidateid": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "phonenumber": {
+      "type": "biginteger"
+    },
+    "whatsappnumber": {
+      "type": "biginteger"
+    },
+    "age": {
+      "type": "integer"
+    },
+    "gender": {
+      "type": "enumeration",
+      "enum": [
+        "Male",
+        "Female",
+        "Others"
+      ]
+    },
+    "is_winned_candidate": {
+      "type": "boolean"
+    },
+    "is_verified": {
+      "type": "boolean"
+    },
+    "winned_date": {
+      "type": "datetime"
+    },
+    "biddinghistory": {
+      "type": "json"
+    },
+    "bidding": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::bidding.bidding",
+      "inversedBy": "biddingparticipantforms"
+    },
+    "bidding_rounds": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::bidding-round.bidding-round",
+      "mappedBy": "biddingparticipantform"
+    }
+  }
+}

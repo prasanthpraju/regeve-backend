@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "biddings",
+  "info": {
+    "singularName": "bidding",
+    "pluralName": "biddings",
+    "displayName": "Bidding"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nameOfBid": {
+      "type": "string"
+    },
+    "maxPeople": {
+      "type": "integer"
+    },
+    "amount": {
+      "type": "biginteger"
+    },
+    "finalamount": {
+      "type": "biginteger"
+    },
+    "durationValue": {
+      "type": "integer"
+    },
+    "durationUnit": {
+      "type": "enumeration",
+      "enum": [
+        "Weekly",
+        "Monthly"
+      ]
+    },
+    "biddingwinners": {
+      "type": "json"
+    },
+    "biddingid": {
+      "type": "string"
+    },
+    "bidding_rounds": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::bidding-round.bidding-round",
+      "mappedBy": "bidding"
+    },
+    "biddingparticipantforms": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::biddingparticipantform.biddingparticipantform",
+      "mappedBy": "bidding"
+    },
+    "BiddingPercentage": {
+      "type": "json"
+    }
+  }
+}
